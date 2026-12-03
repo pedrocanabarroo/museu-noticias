@@ -34,11 +34,14 @@
 
 ### Admin
 * Tela para editar usuários
+ * Elementos: TableView listando os usuários cadastrados (nome, e-mail, perfil e status); Botão para abrir o cadastro de novo usuário; ComboBox para alterar o perfil de acesso (Leitor, Editor, Administrador); CheckBox para ativar/desativar o usuário; Botão para salvar alterações; Botão para voltar ao feed.   
 * Tela para cadastrar categorias
+ * Elementos: Campo para o nome da categoria; Campo opcional para descrição; Botão para salvar categoria; Botão para voltar. 
 * Tela para editar categorias
-* Tela para publicar e cadastrar notícias
-* Tela para editar notícias
+ * Elementos: Tabela ou lista das categorias existentes; Campo para editar o nome da categoria; Campo para editar a descrição; Botão para salvar alterações; Botão para excluir categoria (caso não possua notícias vinculadas); Botão para voltar. 
 
-### Editor
+### Admin e Editor
 * Tela para publicar e cadastrar notícias
+ * Elementos: Campo para o título; Campo para o resumo; TextArea para o conteúdo completo; Botão/seletor de arquivo (FileChooser) para a imagem de capa; ComboBox de categoria; Campo para o nome do autor (pré-preenchido com o usuário logado, mas editável); Seletor de data de publicação (DatePicker); Seletor de situação (Rascunho ou Publicada); Caixa de seleção (CheckBox) para marcar como destaque; Botão para salvar/publicar; Botão para voltar. 
 * Tela para editar notícias
+ * Elementos: Tabela (TableView) listando todas as notícias (incluindo rascunhos e arquivadas) com filtro por situação; Os mesmos campos da tela de cadastro preenchidos com os dados da notícia selecionada (título, resumo, texto, imagem, categoria, autor, data e destaque); Seletor de situação permitindo alterar entre Rascunho, Publicada e Arquivada; Botão para salvar alterações; Botão para voltar
