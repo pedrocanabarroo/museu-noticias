@@ -20,11 +20,17 @@
 
 ### Todos os Usuários
 * Tela inicial
+  * Elementos: Botão para se cadastrar; Botão para fazer o login 
 * Tela de cadastro de usuário
+  * Elementos: Campo para o nome; Campo para o e-mail; Campo para a senha; ComboBox de perfil de acesso (oculto para visitantes e visível apenas quando o Administrador abre a tela para cadastrar alguém); Botão para confirmar o cadastro; Botão para voltar. 
 * Tela de login para entrar no feed
+  * Elementos: Campo para o e-mail; Campo para a senha; Botão para entrar; Link ou botão para ir ao cadastro (caso ainda não tenha conta); Botão para voltar à tela inicial.   
 * Tela do feed de notícias
+  * Elementos: Campo de busca por palavra-chave; ComboBox para filtrar por categoria; Área de destaque no topo (para notícias marcadas como destaque); Lista de notícias publicadas em ordem cronológica (exibindo imagem de capa em miniatura, título, resumo, categoria e data); Botão para abrir e ler a notícia completa; Botão para acessar o próprio perfil; Botões condicionais de gestão (visíveis apenas se o usuário for Editor ou Administrador).
 * Tela de leitura da notícia
-* Tela de perfil
+  * Elementos: Título completo; Imagem de capa em tamanho maior; Metadados da publicação (nome do autor, data de publicação e categoria); Área de texto completo (com barra de rolagem); Botão para voltar ao feed de notícias.  
+* Tela de perfil:
+  * Elementos: Campo para editar o nome; Campo para editar o e-mail; Campo para informar nova senha (opcional, caso queira alterar); Exibição informativa do perfil de acesso (Leitor, Editor ou Administrador); Botão para salvar alterações; Botão de logout (sair da conta); Botão para voltar ao feed.
 
 ### Admin
 * Tela para editar usuários
