@@ -227,7 +227,7 @@ Campos: identificador, título, resumo, texto, caminho da imagem de capa, **FK c
 
 | ID | Requisito | Perfil |
 |---|---|---|
-| RF01 | Cadastrar usuário (nome, e-mail, senha); autocadastro cria perfil **leitor** | Visitante |
+| RF01 | Cadastrar usuário (nome, e-mail, senha, perfil de acesso); autocadastro cria perfil **leitor** | Visitante |
 | RF02 | Realizar login com e-mail e senha | Todos |
 | RF03 | Realizar logout | Todos |
 | RF04 | Editar os próprios dados (nome, e-mail, senha) | Todos |
