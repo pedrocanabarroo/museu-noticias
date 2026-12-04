@@ -42,7 +42,7 @@
   * Elementos: Tabela ou lista das categorias existentes; Campo para editar o nome da categoria; Campo para editar a descrição; Botão para salvar alterações; Botão para excluir categoria (caso não possua notícias vinculadas); Botão para voltar. 
 
 ### Admin e Editor
-* Tela para publicar e cadastrar notícias
+* Tela para publicar e cadastrar notícias (OK)
   * Elementos: Campo para o título; Campo para o resumo; TextArea para o conteúdo completo; Botão/seletor de arquivo (FileChooser) para a imagem de capa; ComboBox de categoria; Campo para o nome do autor (pré-preenchido com o usuário logado, mas editável); Seletor de data de publicação (DatePicker); Seletor de situação (Rascunho ou Publicada); Caixa de seleção (CheckBox) para marcar como destaque; Botão para salvar/publicar; Botão para voltar. 
 * Tela para editar notícias
   * Elementos: Tabela (TableView) listando todas as notícias (incluindo rascunhos e arquivadas) com filtro por situação; Os mesmos campos da tela de cadastro preenchidos com os dados da notícia selecionada (título, resumo, texto, imagem, categoria, autor, data e destaque); Seletor de situação permitindo alterar entre Rascunho, Publicada e Arquivada; Botão para salvar alterações; Botão para voltar
