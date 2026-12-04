@@ -31,6 +31,7 @@
   * Elementos: Título completo; Imagem de capa em tamanho maior; Metadados da publicação (nome do autor, data de publicação e categoria); Área de texto completo (com barra de rolagem); Botão para voltar ao feed de notícias.  
 * Tela de perfil (OK)
   * Elementos: Campo para editar o nome; Campo para editar o e-mail; Campo para informar nova senha (opcional, caso queira alterar); Exibição informativa do perfil de acesso (Leitor, Editor ou Administrador); Botão para salvar alterações; Botão de logout (sair da conta); Botão para voltar ao feed.
+* Tela de Menu Principal (OK)
 
 ### Admin
 * Tela para editar usuários
