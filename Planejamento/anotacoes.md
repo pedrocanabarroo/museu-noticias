@@ -12,7 +12,7 @@
 * Comunidade negra santa-mariense
 
 ## Banco de Dados
-* **Usuários:** `id`, `matricula`, `nome`, `e-mail`, `senha`, `perfil de acesso`, `ativação/desativação`, `data de cadastro`
+* **Usuários:** `id`, `nome`, `e-mail`, `senha`, `perfil de acesso`, `ativação/desativação`, `data de cadastro`
 * **Notícias:** `id`, `título`, `resumo`, `texto`, `imagem de capa`, `categoria_id`, `usuario_id`, `autor`, `data de publicação`, `situação da notícia` (rascunho, publicada ou arquivada)
 * **Categorias:** `id`, `nome da categoria`, `descrição`
 
