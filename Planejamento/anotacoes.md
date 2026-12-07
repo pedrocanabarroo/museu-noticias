@@ -16,7 +16,7 @@
 * **Notícias:** `id`, `título`, `resumo`, `texto`, `imagem de capa`, `categoria_id`, `usuario_id`, `autor`, `data de publicação`, `situação da notícia` (rascunho, publicada ou arquivada)
 * **Categorias:** `id`, `nome da categoria`, `descrição`
 
-## Telas do Sistema (Total: 11)
+## Telas do Sistema (Total: 12)
 
 ### Todos os Usuários
 * Tela inicial (OK)
@@ -44,5 +44,5 @@
 ### Admin e Editor
 * Tela para publicar e cadastrar notícias (OK)
   * Elementos: Campo para o título; Campo para o resumo; TextArea para o conteúdo completo; Botão/seletor de arquivo (FileChooser) para a imagem de capa; ComboBox de categoria; Campo para o nome do autor (pré-preenchido com o usuário logado, mas editável); Seletor de data de publicação (DatePicker); Seletor de situação (Rascunho ou Publicada); Caixa de seleção (CheckBox) para marcar como destaque; Botão para salvar/publicar; Botão para voltar. 
-* Tela para editar notícias
+* Tela para editar notícias (OK)
   * Elementos: Tabela (TableView) listando todas as notícias (incluindo rascunhos e arquivadas) com filtro por situação; Os mesmos campos da tela de cadastro preenchidos com os dados da notícia selecionada (título, resumo, texto, imagem, categoria, autor, data e destaque); Seletor de situação permitindo alterar entre Rascunho, Publicada e Arquivada; Botão para salvar alterações; Botão para voltar
