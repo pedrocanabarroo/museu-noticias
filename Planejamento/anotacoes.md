@@ -34,11 +34,11 @@
 * Tela de Menu Principal (OK)
 
 ### Admin
-* Tela para editar usuários
+* Tela para editar usuários (OK)
   * Elementos: TableView listando os usuários cadastrados (nome, e-mail, perfil e status); Botão para abrir o cadastro de novo usuário; ComboBox para alterar o perfil de acesso (Leitor, Editor, Administrador); CheckBox para ativar/desativar o usuário; Botão para salvar alterações; Botão para voltar ao feed.   
-* Tela para cadastrar categorias
+* Tela para cadastrar categorias (OK)
   * Elementos: Campo para o nome da categoria; Campo opcional para descrição; Botão para salvar categoria; Botão para voltar. 
-* Tela para editar categorias
+* Tela para editar categorias (OK)
   * Elementos: Tabela ou lista das categorias existentes; Campo para editar o nome da categoria; Campo para editar a descrição; Botão para salvar alterações; Botão para excluir categoria (caso não possua notícias vinculadas); Botão para voltar. 
 
 ### Admin e Editor
