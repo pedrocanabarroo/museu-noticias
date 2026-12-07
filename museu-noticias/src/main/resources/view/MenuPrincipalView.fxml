@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="vboxMenu" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" spacing="14.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.museu.noticias.controller.MenuPrincipalController">
+   <children>
+      <ImageView fx:id="imgLogoMuseu" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../img/logo-museu.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="lblTitulo" text="Museu Treze de Maio">
+         <font>
+            <Font name="System Bold" size="28.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblSubtitulo" text="Painel Principal">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Label>
+      <!-- Linha visível para TODOS os perfis -->
+      <HBox fx:id="hboxTodosUsuarios" alignment="CENTER" prefHeight="38.0" spacing="10.0">
+         <children>
+            <Button fx:id="btnFeedNoticias" minHeight="38.0" mnemonicParsing="false" onAction="#abrirFeed" prefWidth="170.0" style="-fx-background-color: #2E5A36; -fx-background-radius: 6; -fx-text-fill: white; -fx-cursor: hand;" text="Feed de Notícias" />
+            <Button fx:id="btnMeuPerfil" minHeight="38.0" mnemonicParsing="false" onAction="#abrirMeuPerfil" prefWidth="170.0" style="-fx-background-color: #2E5A36; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" text="Meu Perfil" />
+         </children>
+      </HBox>
+      <!-- Linha visível para EDITOR e ADMINISTRADOR -->
+      <HBox fx:id="hboxEditorAdmin" alignment="CENTER" prefHeight="38.0" spacing="10.0">
+         <children>
+            <Button fx:id="btnNovaNoticia" minHeight="38.0" mnemonicParsing="false" onAction="#abrirCadastroNoticia" prefWidth="170.0" style="-fx-background-color: #2E5A36; -fx-background-radius: 6; -fx-text-fill: white; -fx-cursor: hand;" text="Cadastrar Notícia" />
+            <Button fx:id="btnGerenciarNoticias" minHeight="38.0" mnemonicParsing="false" onAction="#abrirGerenciarNoticias" prefWidth="170.0" style="-fx-background-color: #2E5A36; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" text="Gerenciar Notícias" />
+         </children>
+      </HBox>
+      <!-- Linha visível apenas para ADMINISTRADOR -->
+      <HBox fx:id="hboxAdmin" alignment="CENTER" prefHeight="38.0" spacing="10.0">
+         <children>
+            <Button fx:id="btnNovaCategoria" minHeight="38.0" mnemonicParsing="false" onAction="#abrirCadastroCategoria" prefWidth="170.0" style="-fx-background-color: #2E5A36; -fx-background-radius: 6; -fx-text-fill: white; -fx-cursor: hand;" text="Cadastrar Categoria" />
+            <Button fx:id="btnGerenciarCategorias" minHeight="38.0" mnemonicParsing="false" onAction="#abrirGerenciarCategorias" prefWidth="170.0" style="-fx-background-color: #2E5A36; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" text="Gerenciar Categorias" />
+         </children>
+      </HBox>
+      <!-- Esta linha mistura um botão do ADMIN (usuários) com o logout (todos):
+           por isso o controller esconde apenas o botão btnGerenciarUsuarios, nunca o HBox inteiro. -->
+      <HBox fx:id="hboxUsuariosLogout" alignment="CENTER" prefHeight="38.0" spacing="10.0">
+         <children>
+            <Button fx:id="btnGerenciarUsuarios" minHeight="38.0" mnemonicParsing="false" onAction="#abrirGerenciarUsuarios" prefWidth="170.0" style="-fx-background-color: #2E5A36; -fx-background-radius: 6; -fx-text-fill: white; -fx-cursor: hand;" text="Gerenciar Usuários" />
+            <Button fx:id="btnLogout" minHeight="38.0" mnemonicParsing="false" onAction="#fazerLogout" prefWidth="170.0" style="-fx-background-color: #8B2635; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" text="Sair (Logout)" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+   </padding>
+</VBox>

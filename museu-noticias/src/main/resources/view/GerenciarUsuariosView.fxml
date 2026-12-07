@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.museu.noticias.controller.GerenciarUsuariosController">
+   <top>
+      <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="15.0" style="-fx-background-color: #2E5A36;" BorderPane.alignment="CENTER_LEFT">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <children>
+            <Button fx:id="btnVoltar" mnemonicParsing="false" onAction="#voltarMenu" style="-fx-background-color: #6C757D; -fx-text-fill: white;" text="Voltar ao Menu" />
+            <Label fx:id="lblTituloTela" text="Gerenciar Usuários - Museu Treze de Maio" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <TableView fx:id="tblUsuarios" BorderPane.alignment="CENTER">
+         <columns>
+                  <TableColumn fx:id="colNome" prefWidth="180" text="Nome" />
+                  <TableColumn fx:id="colEmail" prefWidth="200" text="E-mail" />
+                  <TableColumn fx:id="colPerfil" prefWidth="110" text="Perfil" />
+                  <TableColumn fx:id="colAtivo" prefWidth="60" text="Ativo" />
+         </columns>
+         <BorderPane.margin>
+            <Insets bottom="10.0" left="15.0" right="15.0" top="15.0" />
+         </BorderPane.margin>
+      </TableView>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" spacing="10.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="5.0" />
+         </padding>
+         <children>
+            <ComboBox fx:id="cbNovoPerfil" prefHeight="35.0" prefWidth="150.0" promptText="Novo perfil" />
+            <Button fx:id="btnAlterarPerfil" minHeight="35.0" mnemonicParsing="false" onAction="#alterarPerfil" style="-fx-background-color: #2E5A36; -fx-text-fill: white;" text="Alterar Perfil" />
+            <Button fx:id="btnAlternarAtivo" minHeight="35.0" mnemonicParsing="false" onAction="#alternarAtivo" style="-fx-background-color: #6C757D; -fx-text-fill: white;" text="Ativar/Desativar" />
+            <Button fx:id="btnNovoUsuario" minHeight="35.0" mnemonicParsing="false" onAction="#novoUsuario" style="-fx-background-color: #2E5A36; -fx-text-fill: white;" text="Novo Usuário" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

@@ -1,0 +1,15 @@
+target/
+.idea/
+*.iml
+nbproject/private/
+.vscode/
+.classpath
+.project
+.settings/
+
+# Credenciais reais do banco (NUNCA commitar)
+config/db.properties
+
+# Imagens de capa enviadas pelos usuarios
+uploads/*
+!uploads/.gitkeep
