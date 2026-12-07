@@ -41,13 +41,31 @@ public class GerenciarUsuariosController {
         colPerfil.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPerfil().toString()));
         colAtivo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isAtivo() ? "Sim" : "Não"));
         cbNovoPerfil.getItems().setAll(Perfil.values());
-        carregar();
+
+        // Ao selecionar um usuário na tabela, preenche o ComboBox com o perfil atual dele
+        tblUsuarios.getSelectionModel().selectedItemProperty().addListener((obs, antigo, novo) -> {
+            if (novo != null) {
+                cbNovoPerfil.setValue(novo.getPerfil());
+            } else {
+                cbNovoPerfil.setValue(null);
+            }
+        });
+
+        carregar(null);
     }
 
-    private void carregar() {
+    private void carregar(Integer idParaSelecionar) {
         try {
-            tblUsuarios.setItems(FXCollections.observableArrayList(
-                    usuarioService.listarTodos(Sessao.getUsuarioLogado())));
+            var usuarios = FXCollections.observableArrayList(
+                    usuarioService.listarTodos(Sessao.getUsuarioLogado()));
+            tblUsuarios.setItems(usuarios);
+            tblUsuarios.refresh();
+            if (idParaSelecionar != null) {
+                usuarios.stream()
+                        .filter(u -> idParaSelecionar.equals(u.getId()))
+                        .findFirst()
+                        .ifPresent(u -> tblUsuarios.getSelectionModel().select(u));
+            }
         } catch (RegraNegocioException e) {
             Alerta.aviso(e.getMessage());
         } catch (DaoException e) {
@@ -75,9 +93,19 @@ public class GerenciarUsuariosController {
         if (usuario == null) {
             return;
         }
+        Perfil novoPerfil = cbNovoPerfil.getValue();
+        if (novoPerfil == null) {
+            Alerta.aviso("Selecione o novo perfil na caixa ao lado do botão.");
+            return;
+        }
+        if (novoPerfil == usuario.getPerfil()) {
+            Alerta.aviso("Escolha um perfil diferente do atual (" + usuario.getPerfil() + ") antes de clicar em Alterar Perfil.");
+            return;
+        }
         try {
-            usuarioService.alterarPerfil(usuario.getId(), cbNovoPerfil.getValue(), Sessao.getUsuarioLogado());
-            carregar();
+            Usuario atualizado = usuarioService.alterarPerfil(usuario.getId(), novoPerfil, Sessao.getUsuarioLogado());
+            carregar(atualizado.getId());
+            Alerta.info("Perfil de \"" + atualizado.getNome() + "\" alterado para " + atualizado.getPerfil() + ".");
         } catch (RegraNegocioException e) {
             Alerta.aviso(e.getMessage());
         } catch (DaoException e) {
@@ -92,8 +120,10 @@ public class GerenciarUsuariosController {
             return;
         }
         try {
-            usuarioService.alternarAtivo(usuario.getId(), Sessao.getUsuarioLogado());
-            carregar();
+            Usuario atualizado = usuarioService.alternarAtivo(usuario.getId(), Sessao.getUsuarioLogado());
+            carregar(atualizado.getId());
+            Alerta.info("Usuário \"" + atualizado.getNome() + "\" agora está "
+                    + (atualizado.isAtivo() ? "ativo" : "desativado") + ".");
         } catch (RegraNegocioException e) {
             Alerta.aviso(e.getMessage());
         } catch (DaoException e) {

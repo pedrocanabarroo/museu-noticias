@@ -24,8 +24,12 @@ public class Main extends Application {
 
         Navegador.inicializar(stage);
         stage.setTitle("Museu Treze de Maio - Módulo de Notícias");
-        stage.setResizable(false);
+        stage.setResizable(true);
+        stage.setMinWidth(720);
+        stage.setMinHeight(620);
+        stage.setFullScreenExitHint("Pressione ESC ou F11 para sair da tela cheia");
         Navegador.trocarTela("TelaInicialView");
+        stage.setMaximized(true);
         stage.show();
     }
 

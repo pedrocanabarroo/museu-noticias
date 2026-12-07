@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.museu.noticias.controller.MeuPerfilController">
+<BorderPane prefHeight="600.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.museu.noticias.controller.MeuPerfilController">
    <top>
       <HBox prefWidth="200.0" spacing="15.0" style="-fx-background-color: #2E5A36;" BorderPane.alignment="CENTER_LEFT">
          <padding>
@@ -28,7 +28,7 @@
       </HBox>
    </top>
    <center>
-      <VBox maxWidth="450.0" prefHeight="200.0" prefWidth="100.0" spacing="12.0" style="-fx-background-color: white; -fx-border-color: #CCCCCC; -fx-border-radius: 6; -fx-background-radius: 6;" BorderPane.alignment="CENTER">
+      <VBox maxHeight="-Infinity" maxWidth="480.0" spacing="12.0" style="-fx-background-color: white; -fx-border-color: #CCCCCC; -fx-border-radius: 6; -fx-background-radius: 6;" BorderPane.alignment="CENTER">
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </padding>
@@ -46,7 +46,7 @@
             <Label fx:id="lblAlterarSenha" text="Alterar Senha:" textFill="#6c757d" />
             <PasswordField fx:id="txtNovaSenha" prefHeight="35.0" promptText="Nova senha" />
             <PasswordField fx:id="txtConfirmarSenha" prefHeight="35.0" promptText="Confirmar nova senha" />
-            <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
                <children>
                   <Button fx:id="btnSalvar" mnemonicParsing="false" onAction="#salvarAlteracoes" prefHeight="38.0" style="-fx-background-color: #2E5A36; -fx-text-fill: White;" text="Salvar Alterações" />
                </children>

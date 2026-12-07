@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.museu.noticias.controller.NoticiaCompletaController">
+<BorderPane prefHeight="600.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.museu.noticias.controller.NoticiaCompletaController">
    <top>
       <VBox prefWidth="200.0" spacing="10.0" style="-fx-background-color: #2E5A36;" BorderPane.alignment="CENTER">
          <padding>
@@ -34,34 +34,38 @@
    <center>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <content>
-            <VBox prefHeight="200.0" prefWidth="100.0" spacing="15.0">
+            <VBox alignment="TOP_CENTER">
                <children>
-                  <Label fx:id="lblMetadados" text="Categoria - Data e Autor" textFill="#6c757d">
-                     <font>
-                        <Font size="13.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="lblTituloNoticia" text="Título da Notícia" textFill="#212529" wrapText="true">
-                     <font>
-                        <Font name="System Bold" size="22.0" />
-                     </font>
-                  </Label>
-                  <ImageView fx:id="imgNoticia" fitHeight="280.0" fitWidth="620.0" pickOnBounds="true" preserveRatio="true" />
-                  <Separator prefWidth="200.0" />
-                  <Label fx:id="lblResumo" text="Subtítulo" textFill="#495057" wrapText="true">
-                     <font>
-                        <Font name="System Italic" size="15.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="lblConteudo" text="Conteúdo da notícia" textFill="#212529" wrapText="true">
-                     <font>
-                        <Font size="14.0" />
-                     </font>
-                  </Label>
+                  <VBox maxWidth="920.0" spacing="15.0">
+                     <children>
+                        <Label fx:id="lblMetadados" text="Categoria - Data e Autor" textFill="#6c757d">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="lblTituloNoticia" text="Título da Notícia" textFill="#212529" wrapText="true">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Label>
+                        <ImageView fx:id="imgNoticia" fitHeight="340.0" fitWidth="760.0" pickOnBounds="true" preserveRatio="true" />
+                        <Separator prefWidth="200.0" />
+                        <Label fx:id="lblResumo" text="Subtítulo" textFill="#495057" wrapText="true">
+                           <font>
+                              <Font name="System Italic" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="lblConteudo" text="Conteúdo da notícia" textFill="#212529" wrapText="true">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="30.0" left="30.0" right="30.0" top="25.0" />
+                     </padding>
+                  </VBox>
                </children>
-               <padding>
-                  <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
-               </padding>
             </VBox>
          </content>
       </ScrollPane>

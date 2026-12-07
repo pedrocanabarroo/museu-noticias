@@ -29,7 +29,7 @@ public class NoticiaCompletaController {
         lblTituloNoticia.setText(noticia.getTitulo());
         lblResumo.setText(noticia.getResumo());
         lblConteudo.setText(noticia.getTexto());
-        imgNoticia.setImage(ImagemUtil.carregar(noticia.getImagemCapa(), 620, 280));
+        imgNoticia.setImage(ImagemUtil.carregar(noticia.getImagemCapa(), 760, 340));
     }
 
     @FXML

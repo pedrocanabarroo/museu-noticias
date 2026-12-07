@@ -3,6 +3,8 @@ package br.museu.noticias.util;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -36,11 +38,17 @@ public final class Navegador {
             FXMLLoader loader = new FXMLLoader(local);
             Parent raiz = loader.load();
             if (janela.getScene() == null) {
-                janela.setScene(new Scene(raiz));
+                Scene cena = new Scene(raiz, 1024, 700);
+                cena.addEventFilter(KeyEvent.KEY_PRESSED, evento -> {
+                    if (evento.getCode() == KeyCode.F11) {
+                        janela.setFullScreen(!janela.isFullScreen());
+                        evento.consume();
+                    }
+                });
+                janela.setScene(cena);
             } else {
                 janela.getScene().setRoot(raiz);
             }
-            janela.sizeToScene();
             return loader.getController();
         } catch (IOException e) {
             throw new IllegalStateException("Erro ao carregar a tela " + nomeFxml + ": " + e.getMessage(), e);

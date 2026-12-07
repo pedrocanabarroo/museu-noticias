@@ -1,5 +1,5 @@
 # Copie este arquivo para config/db.properties e preencha com os dados da SUA maquina.
 # O arquivo config/db.properties NAO vai para o GitHub (.gitignore).
-db.url=jdbc:mysql://localhost:3306/museu_noticias?useSSL=false&serverTimezone=America/Sao_Paulo&characterEncoding=UTF-8
+db.url=jdbc:mysql://localhost:3306/museu_noticias?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo&characterEncoding=UTF-8
 db.usuario=root
 db.senha=sua_senha_aqui

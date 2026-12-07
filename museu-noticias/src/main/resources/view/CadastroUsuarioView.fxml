@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox fx:id="vboxCadastro" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" spacing="20.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.museu.noticias.controller.CadastroUsuarioController">
+<VBox fx:id="vboxCadastro" alignment="CENTER" prefHeight="600.0" prefWidth="700.0" spacing="20.0" xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.museu.noticias.controller.CadastroUsuarioController">
    <children>
       <ImageView fx:id="imgLogoMuseu" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -33,14 +33,10 @@
       <TextField fx:id="txtEmail" maxWidth="280.0" prefHeight="38.0" prefWidth="280.0" promptText="E-mail" />
       <PasswordField fx:id="txtSenha" maxWidth="280.0" prefHeight="38.0" prefWidth="280.0" promptText="Senha" />
       <ComboBox fx:id="cbPerfil" prefHeight="38.0" prefWidth="280.0" promptText="Perfil de Acesso" />
-      <HBox fx:id="hboxBotoes" prefHeight="25.0" prefWidth="260.0">
+      <HBox fx:id="hboxBotoes" alignment="CENTER" prefHeight="38.0" spacing="10.0">
          <children>
-            <HBox alignment="CENTER" prefHeight="38.0" prefWidth="644.0" spacing="10.0">
-               <children>
-                  <Button fx:id="btnVoltar" minHeight="38.0" mnemonicParsing="false" onAction="#voltarTelaInicial" prefWidth="130.0" style="-fx-background-color: #6C757D; -fx-background-radius: 6; -fx-text-fill: white; -fx-cursor: hand;" text="Voltar (Tela Inicial)" />
-                  <Button fx:id="btnCadastrar" minHeight="38.0" mnemonicParsing="false" onAction="#cadastrarUsuario" prefWidth="130.0" style="-fx-background-color: #2E5A36; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" text="Cadastrar" />
-               </children>
-            </HBox>
+            <Button fx:id="btnVoltar" minHeight="38.0" mnemonicParsing="false" onAction="#voltarTelaInicial" prefWidth="135.0" style="-fx-background-color: #6C757D; -fx-background-radius: 6; -fx-text-fill: white; -fx-cursor: hand;" text="Voltar (Tela Inicial)" />
+            <Button fx:id="btnCadastrar" minHeight="38.0" mnemonicParsing="false" onAction="#cadastrarUsuario" prefWidth="135.0" style="-fx-background-color: #2E5A36; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" text="Cadastrar" />
          </children>
       </HBox>
    </children>

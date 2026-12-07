@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.museu.noticias.controller.GerenciarNoticiasController">
+<BorderPane prefHeight="600.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.museu.noticias.controller.GerenciarNoticiasController">
    <top>
       <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="15.0" style="-fx-background-color: #2E5A36;" BorderPane.alignment="CENTER_LEFT">
          <padding>
