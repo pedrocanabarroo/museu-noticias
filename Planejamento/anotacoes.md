@@ -13,7 +13,7 @@
 
 ## Banco de Dados
 * **Usuários:** `id`, `nome`, `e-mail`, `senha`, `perfil de acesso`, `ativação/desativação`, `data de cadastro`
-* **Notícias:** `id`, `título`, `resumo`, `texto`, `imagem de capa`, `categoria_id`, `usuario_id`, `autor`, `data de publicação`, `situação da notícia` (rascunho, publicada ou arquivada)
+* **Notícias:** `id`, `título`, `resumo`, `texto`, `imagem de capa`, `categoria_id`, `usuario_id`, `autor`, `data de publicação`, `situação da notícia` (rascunho, publicada ou arquivada), `destaque`
 * **Categorias:** `id`, `nome da categoria`, `descrição`
 
 ## Telas do Sistema (Total: 12)
