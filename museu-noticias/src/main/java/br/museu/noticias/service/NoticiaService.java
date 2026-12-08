@@ -32,7 +32,8 @@ public class NoticiaService {
         return noticiaDao.listarTodos();
     }
 
-    public Noticia salvar(Noticia noticia, Usuario solicitante) {
+    /** Valida permissão e regras da notícia sem alterar o estado nem gravar no banco. */
+    public void validar(Noticia noticia, Usuario solicitante) {
         exigirGestao(solicitante);
         if (noticia.getTitulo().length() > 200) {
             throw new RegraNegocioException("O título deve ter no máximo 200 caracteres.");
@@ -40,11 +41,20 @@ public class NoticiaService {
         if (noticia.getResumo().length() > 500) {
             throw new RegraNegocioException("O resumo deve ter no máximo 500 caracteres.");
         }
+        if (noticia.isDestaque() && noticia.getSituacao() == Situacao.RASCUNHO) {
+            throw new RegraNegocioException("Apenas notícias publicadas podem ser marcadas como destaque.");
+        }
+        if (noticia.getSituacao() == Situacao.PUBLICADA
+                && noticia.getDataPublicacao() != null
+                && noticia.getDataPublicacao().isAfter(LocalDateTime.now())) {
+            throw new RegraNegocioException("A data de publicação não pode estar no futuro.");
+        }
+    }
+
+    public Noticia salvar(Noticia noticia, Usuario solicitante) {
+        validar(noticia, solicitante);
         if (noticia.getSituacao() == Situacao.ARQUIVADA) {
             noticia.setDestaque(false);
-        }
-        if (noticia.isDestaque() && noticia.getSituacao() != Situacao.PUBLICADA) {
-            throw new RegraNegocioException("Apenas notícias publicadas podem ser marcadas como destaque.");
         }
         ajustarDataPublicacao(noticia);
 

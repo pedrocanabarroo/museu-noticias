@@ -51,7 +51,11 @@ public class CadastroCategoriaController {
     @FXML
     private void salvarCategoria() {
         try {
-            Categoria categoria = emEdicao != null ? emEdicao : new Categoria();
+            // Monta uma cópia para não alterar emEdicao se alguma validação ou gravação falhar.
+            Categoria categoria = new Categoria();
+            if (emEdicao != null) {
+                categoria.setId(emEdicao.getId());
+            }
             categoria.setNome(txtNome.getText());
             categoria.setDescricao(txtDescricao.getText());
             categoria.setAtiva(chkAtiva.isSelected());

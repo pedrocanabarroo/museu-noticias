@@ -55,7 +55,8 @@ public class FeedController {
         } catch (RegraNegocioException | DaoException e) {
             Alerta.erro(e.getMessage());
         }
-        txtBusca.setOnAction(e -> filtrarNoticias());   // Enter também busca
+        txtBusca.setOnAction(e -> filtrarNoticias());           // Enter também busca
+        cbFiltroCategoria.setOnAction(e -> filtrarNoticias());  // Trocar categoria filtra imediatamente
         carregarFeed();
     }
 

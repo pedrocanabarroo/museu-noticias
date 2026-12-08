@@ -23,6 +23,8 @@ import javafx.stage.FileChooser;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -116,17 +118,29 @@ public class CadastroNoticiaController {
 
     @FXML
     private void salvarNoticia() {
+        String imagemCopiada = null;
         try {
-            Noticia n = emEdicao != null ? emEdicao : new Noticia();
+            // Monta uma cópia para não alterar emEdicao se alguma validação ou gravação falhar.
+            Noticia n = new Noticia();
+            if (emEdicao != null) {
+                n.setId(emEdicao.getId());
+                n.setAutor(emEdicao.getAutor());
+                n.setDataCriacao(emEdicao.getDataCriacao());
+                n.setImagemCapa(emEdicao.getImagemCapa());
+            }
             n.setTitulo(txtTitulo.getText());
             n.setResumo(txtResumo.getText());
             n.setTexto(txtConteudo.getText());
             n.setCategoria(cbCategoria.getValue());
             n.setSituacao(cbSituacao.getValue());
             n.setDestaque(chkDestaque.isSelected());
-            n.setDataPublicacao(dataEscolhida(n));
+            n.setDataPublicacao(dataEscolhida(emEdicao));
+
+            // Valida as regras de negócio antes de copiar a imagem para uploads/
+            noticiaService.validar(n, Sessao.getUsuarioLogado());
             if (imagemEscolhida != null) {
-                n.setImagemCapa(ImagemUtil.copiarParaUploads(imagemEscolhida));
+                imagemCopiada = ImagemUtil.copiarParaUploads(imagemEscolhida);
+                n.setImagemCapa(imagemCopiada);
             }
 
             noticiaService.salvar(n, Sessao.getUsuarioLogado());
@@ -143,7 +157,19 @@ public class CadastroNoticiaController {
         } catch (IOException e) {
             Alerta.erro("Não foi possível salvar a imagem de capa:\n" + e.getMessage());
         } catch (DaoException e) {
+            apagarSeCopiada(imagemCopiada);
             Alerta.erro(e.getMessage() + "\nVerifique a conexão com o banco de dados.");
+        }
+    }
+
+    private void apagarSeCopiada(String caminho) {
+        if (caminho == null) {
+            return;
+        }
+        try {
+            Files.deleteIfExists(Path.of(caminho));
+        } catch (IOException ignored) {
+            // falha ao limpar arquivo órfão não deve esconder o erro original do banco
         }
     }
 
@@ -151,12 +177,12 @@ public class CadastroNoticiaController {
      * Converte a data do DatePicker em data/hora. Mantém a data/hora original se o dia não mudou
      * (para não alterar a ordem no feed ao apenas editar o texto).
      */
-    private LocalDateTime dataEscolhida(Noticia n) {
+    private LocalDateTime dataEscolhida(Noticia original) {
         LocalDate dia = dpDataPublicacao.getValue();
         if (dia == null) {
             return null;
         }
-        LocalDateTime atual = n.getDataPublicacao();
+        LocalDateTime atual = original == null ? null : original.getDataPublicacao();
         if (atual != null && atual.toLocalDate().equals(dia)) {
             return atual;
         }
