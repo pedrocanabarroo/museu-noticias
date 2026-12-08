@@ -3,7 +3,9 @@
 Trabalho final de Laboratório de Desenvolvimento de Software (2026-2).
 Java · JavaFX · Maven · MySQL (JDBC).
 
-**Equipe:** _(preencher)_
+**Equipe:** Camille da Silva Rodrigues e Pedro Canabarro  
+**Disciplina:** Laboratório de Desenvolvimento de Software — Sistemas de Informação (UFN)  
+**Professor:** Ricardo Frohlich da Silva
 
 Módulo de notícias do sistema do museu: a equipe cadastra e publica notícias e os usuários
 cadastrados acompanham tudo por um feed, com filtro por categoria, busca por palavra-chave e destaques.
@@ -54,4 +56,4 @@ mvn clean javafx:run
 - `uploads` — imagens de capa enviadas (criada automaticamente)
 
 ## Uso de IA
-_(descrever conforme autorização do professor)_
+Utilizada conforme autorização do professor da disciplina, como apoio na construção/responsividade das telas JavaFX (`.fxml`), revisão de documentação e ajustes pontuais; toda a arquitetura, regras de negócio e integração JDBC são dominadas pela equipe para demonstração e arguição.

@@ -40,6 +40,12 @@ public class NoticiaService {
         if (noticia.getResumo().length() > 500) {
             throw new RegraNegocioException("O resumo deve ter no máximo 500 caracteres.");
         }
+        if (noticia.getSituacao() == Situacao.ARQUIVADA) {
+            noticia.setDestaque(false);
+        }
+        if (noticia.isDestaque() && noticia.getSituacao() != Situacao.PUBLICADA) {
+            throw new RegraNegocioException("Apenas notícias publicadas podem ser marcadas como destaque.");
+        }
         ajustarDataPublicacao(noticia);
 
         if (noticia.isNova()) {
@@ -53,6 +59,9 @@ public class NoticiaService {
     public Noticia alternarDestaque(int id, Usuario solicitante) {
         exigirGestao(solicitante);
         Noticia noticia = buscar(id);
+        if (!noticia.isDestaque() && noticia.getSituacao() != Situacao.PUBLICADA) {
+            throw new RegraNegocioException("Apenas notícias publicadas podem ser marcadas como destaque.");
+        }
         noticia.setDestaque(!noticia.isDestaque());
         noticiaDao.atualizar(noticia);
         return noticia;
@@ -65,6 +74,7 @@ public class NoticiaService {
             throw new RegraNegocioException("Esta notícia já está arquivada.");
         }
         noticia.setSituacao(Situacao.ARQUIVADA);
+        noticia.setDestaque(false);
         noticiaDao.atualizar(noticia);
         return noticia;
     }
