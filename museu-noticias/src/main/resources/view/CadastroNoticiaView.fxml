@@ -51,7 +51,7 @@
                         <VBox prefHeight="44.0" prefWidth="166.0">
                            <children>
                               <Label prefHeight="18.0" prefWidth="135.0" text="Data de Publicação:" />
-                              <DatePicker fx:id="dpDataPublicacao" prefHeight="35.0" prefWidth="180.0" promptText="Selecione a data" />
+                              <DatePicker fx:id="dpDataPublicacao" editable="false" prefHeight="35.0" prefWidth="180.0" promptText="Selecione a data" />
                            </children>
                         </VBox>
                      </children>

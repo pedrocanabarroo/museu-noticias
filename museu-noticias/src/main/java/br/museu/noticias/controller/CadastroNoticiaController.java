@@ -35,6 +35,8 @@ public class CadastroNoticiaController {
     private static final String SEM_IMAGEM = "Nenhuma imagem selecionada";
 
     @FXML
+    private Button btnVoltarMenu;
+    @FXML
     private Label lblTituloCadastro;
     @FXML
     private TextField txtTitulo;
@@ -78,6 +80,9 @@ public class CadastroNoticiaController {
 
     public void setTelaRetorno(String telaRetorno) {
         this.telaRetorno = telaRetorno;
+        if (btnVoltarMenu != null) {
+            btnVoltarMenu.setText(TELA_GERENCIAR.equals(telaRetorno) ? "Voltar" : "Voltar ao Menu");
+        }
     }
 
     /** Coloca a tela em modo de edição, preenchida com os dados da notícia. */

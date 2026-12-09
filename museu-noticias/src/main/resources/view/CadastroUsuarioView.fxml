@@ -36,7 +36,7 @@
       <HBox fx:id="hboxBotoes" alignment="CENTER" prefHeight="38.0" spacing="10.0">
          <children>
             <Button fx:id="btnVoltar" minHeight="38.0" mnemonicParsing="false" onAction="#voltarTelaInicial" prefWidth="135.0" style="-fx-background-color: #6C757D; -fx-background-radius: 6; -fx-text-fill: white; -fx-cursor: hand;" text="Voltar (Tela Inicial)" />
-            <Button fx:id="btnCadastrar" minHeight="38.0" mnemonicParsing="false" onAction="#cadastrarUsuario" prefWidth="135.0" style="-fx-background-color: #2E5A36; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" text="Cadastrar" />
+            <Button fx:id="btnCadastrar" defaultButton="true" minHeight="38.0" mnemonicParsing="false" onAction="#cadastrarUsuario" prefWidth="135.0" style="-fx-background-color: #2E5A36; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;" text="Cadastrar" />
          </children>
       </HBox>
    </children>

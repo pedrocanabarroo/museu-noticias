@@ -8,6 +8,7 @@ import br.museu.noticias.util.Alerta;
 import br.museu.noticias.util.Navegador;
 import br.museu.noticias.util.Sessao;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -27,6 +28,8 @@ public class CadastroUsuarioController {
     private PasswordField txtSenha;
     @FXML
     private ComboBox<Perfil> cbPerfil;
+    @FXML
+    private Button btnVoltar;
 
     private final UsuarioService usuarioService = new UsuarioService();
     private boolean modoAdministrador = false;
@@ -46,6 +49,9 @@ public class CadastroUsuarioController {
             cbPerfil.getItems().setAll(Perfil.values());
             cbPerfil.setValue(Perfil.LEITOR);
             cbPerfil.setDisable(false);
+            if (btnVoltar != null) {
+                btnVoltar.setText("Voltar");
+            }
         }
     }
 

@@ -74,7 +74,12 @@ public class UsuarioService {
         }
 
         String hash = logado.getSenhaHash();
-        if (novaSenha != null && !novaSenha.isEmpty()) {
+        boolean informouNovaSenha = novaSenha != null && !novaSenha.isEmpty();
+        boolean informouConfirmacao = confirmarSenha != null && !confirmarSenha.isEmpty();
+        if (informouNovaSenha || informouConfirmacao) {
+            if (!informouNovaSenha) {
+                throw new RegraNegocioException("Informe a nova senha para alterá-la.");
+            }
             validarSenha(novaSenha);
             if (!novaSenha.equals(confirmarSenha)) {
                 throw new RegraNegocioException("A confirmação da senha não confere.");
@@ -155,7 +160,7 @@ public class UsuarioService {
     }
 
     private void validarSenha(String senha) {
-        if (senha == null || senha.length() < TAMANHO_MINIMO_SENHA) {
+        if (senha == null || senha.isBlank() || senha.length() < TAMANHO_MINIMO_SENHA) {
             throw new RegraNegocioException("A senha deve ter pelo menos " + TAMANHO_MINIMO_SENHA + " caracteres.");
         }
     }
